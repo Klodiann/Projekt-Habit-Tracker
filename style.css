@@ -52,3 +52,91 @@ main {
     flex: 1;
     padding: 35px;
 }
+
+.current-date {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+.toptext{
+    padding: 10px;
+    padding-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 30px;
+}
+
+.addhabit{
+    padding: 6px 18px;
+    background: transparent;
+    border: 1px solid #888;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.dashboard{
+    display: flex;
+    justify-content: space-between;
+
+}
+.dashboard h2{
+    padding-top: 15px;
+}
+.dashboard p{
+    padding-top: 30px;
+}
+
+.habitscompleted{
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 520px;
+    height: 150px;
+    padding-left: 20px;
+}
+.currentstreak{
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 520px;
+    height: 150px;
+    padding-left: 20px;
+}
+.weeklysuccess{
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 520px;
+    height: 150px;
+    padding-left: 20px;
+}
+
+.dashboard2{
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+}
+.dashboard2 h2{
+    padding-top: 15px;
+}
+.dashboard2 p{
+    padding-top: 30px;
+}
+.todays{
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 900px;
+    height: 400px;
+    padding-left: 20px;
+}
+.thisweek{
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 678px;
+    height: 400px;
+    padding-left: 20px;
+}

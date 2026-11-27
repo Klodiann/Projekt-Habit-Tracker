@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
     <title>Document</title>
 </head>
 <body>
@@ -24,10 +24,57 @@
     </aside>
 
     <main>
-        <div>
-            <h1>Welcome to Habit Tracker!</h1>
-            <h3>Daily Habits</h3>
+
+        <div class="toptext">
+
+            <div>
+                <p class="current-date"></p>
+                <h2>Good day!</h2>
+            </div>
+
+            <button class="addhabit">Add new habit</button> 
+
         </div>
+
+        <section class="dashboard">
+
+            <div class="habitscompleted">
+                <h2>Habits Completed</h2>
+                <p class="completed">0/0 Completed</p>
+                <p>Completed today</p>
+            </div>
+
+            <div class="currentstreak">
+                <h2>Current Streak</h2>
+                <p class="completed">0 days</p>
+                <p>Keep your momentum going</p>
+            </div>
+
+            <div class="weeklysuccess">
+                <h2>Weekly Success</h2>
+                <p class="completed">0%</p>
+                <p>Based on your last 7 days</p>
+            </div>
+
+        </section>
+
+        <section class="dashboard2">
+
+            <div class="todays">
+                <h2>Today's Habits</h2>
+                <p class="completed">Show up for yourself, one habit at a time.</p>
+
+            </div>
+
+            <div class="thisweek">
+                <h2>This Week</h2>
+                <p class="completed"></p>
+                <p>Your daily activity</p>
+            </div>
+        </section>
+
+
+
     </main>
 </body>
 </html>
