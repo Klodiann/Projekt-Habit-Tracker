@@ -196,3 +196,12 @@ main {
     color: #888;
     padding: 10px;
 }
+.settings p{
+    font-size: 14px;
+    font-weight: 600;
+    color: #888;
+    padding: 10px;
+}
+.settings h2{
+    padding-left: 10px;
+}
