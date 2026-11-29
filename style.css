@@ -5,7 +5,7 @@
 }
 
 body{
-    font-family: Arial, sans-serif;
+    font-family: 'DM Sans', sans-serif;
     display: flex;
     background-color: #f5f6fa;
 }
@@ -37,10 +37,10 @@ body{
 }
 .sidebar nav a:hover{
     background-color: rgb(216, 216, 216);
-    color: whitesmoke;
+    color: black;
 }
 
-.singin{
+.signin{
     margin-top: auto;
     padding: 12px;
     background: transparent;
@@ -74,6 +74,7 @@ main {
     border-radius: 8px;
     font-size: 14px;
     cursor: pointer;
+    font-family: inherit;
 }
 
 .dashboard{
@@ -82,10 +83,20 @@ main {
 
 }
 .dashboard h2{
+
+    font-size: 14px;
+    font-weight: 600;
+    color: #888;
     padding-top: 15px;
 }
 .dashboard p{
-    padding-top: 30px;
+    padding-top: 20px;
+}
+.completed{
+    font-size: 14px;
+    font-weight: 600;
+    color: #888;
+    
 }
 
 .habitscompleted{
@@ -95,6 +106,12 @@ main {
     width: 520px;
     height: 150px;
     padding-left: 20px;
+}
+
+.bignumber{
+    font-size: 25px;
+    font-weight: bold;
+    color: #1a1a2e;
 }
 .currentstreak{
     background-color: white;
@@ -119,6 +136,9 @@ main {
     padding-top: 20px;
 }
 .dashboard2 h2{
+    font-size: 20px;
+    font-weight: 600;
+    color: black;
     padding-top: 15px;
 }
 .dashboard2 p{
