@@ -169,3 +169,12 @@ main {
 .community h2{
     padding-left: 10px;
 }
+.analytics p{
+    font-size: 14px;
+    font-weight: 600;
+    color: #888;
+    padding: 10px;
+}
+.analytics h2{
+    padding-left: 10px;
+}
