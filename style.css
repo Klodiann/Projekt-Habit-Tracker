@@ -160,3 +160,12 @@ main {
     height: 400px;
     padding-left: 20px;
 }
+.community p{
+    font-size: 14px;
+    font-weight: 600;
+    color: #888;
+    padding: 10px;
+}
+.community h2{
+    padding-left: 10px;
+}
