@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
     <title>Document</title>
@@ -13,14 +16,14 @@
         <h2>Habit Tracker</h2>
 
         <nav>
-            <a href="Dashboard">Dashboard</a>
-            <a href="MyHabits">My Habits</a>
-            <a href="Analytics">Analytics</a>
-            <a href="Community">Community</a>
-            <a href="Settings">Settings</a>
+            <a href="index.html">Dashboard</a>
+            <a href="MyHabits.html">My Habits</a>
+            <a href="Analytics.html">Analytics</a>
+            <a href="Community.html">Community</a>
+            <a href="Settings.html">Settings</a>
         </nav>
 
-        <button class="singin">Sing In</button>
+        <button class="signin">Sign In</button>
     </aside>
 
     <main>
@@ -40,19 +43,19 @@
 
             <div class="habitscompleted">
                 <h2>Habits Completed</h2>
-                <p class="completed">0/0 Completed</p>
+                <p class="completed"><span class="bignumber">0</span> /1</p>
                 <p>Completed today</p>
             </div>
 
             <div class="currentstreak">
                 <h2>Current Streak</h2>
-                <p class="completed">0 days</p>
+                <p class="completed"><span class="bignumber">0</span> days</p>
                 <p>Keep your momentum going</p>
             </div>
 
             <div class="weeklysuccess">
                 <h2>Weekly Success</h2>
-                <p class="completed">0%</p>
+                <p class="completed"><span class="bignumber">0</span>%</p>
                 <p>Based on your last 7 days</p>
             </div>
 
@@ -68,8 +71,7 @@
 
             <div class="thisweek">
                 <h2>This Week</h2>
-                <p class="completed"></p>
-                <p>Your daily activity</p>
+                <p class="completed">Your daily activity</p>
             </div>
         </section>
 
