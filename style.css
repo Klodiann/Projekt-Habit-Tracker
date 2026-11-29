@@ -178,3 +178,21 @@ main {
 .analytics h2{
     padding-left: 10px;
 }
+
+.myhabits{
+    padding: 10px;
+    padding-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 30px;
+}
+.myhabits h2{
+    padding-left: 10px;
+}
+.myhabits p{
+    font-size: 14px;
+    font-weight: 600;
+    color: #888;
+    padding: 10px;
+}
