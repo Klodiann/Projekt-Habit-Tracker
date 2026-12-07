@@ -179,6 +179,73 @@ main {
     padding-left: 10px;
 }
 
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.quote-card {
+  background: linear-gradient(145deg, #f1edff, #f9f7ff);
+  border-radius: 14px;
+  padding: 17px;
+  margin-bottom: 20px;
+  color: #6152b6;
+}
+
+.quote-spark {
+  font-size: 19px;
+}
+
+.quote-card p {
+    font: 600 13px/1.55 'DM Sans', sans-serif;
+    margin: 9px 0 12px;
+}
+
+.quote-card small {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  color: #9387d6;
+}
+
+.profile {
+    border-top: 1px solid #ddd;
+    padding: 18px 2px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile strong,
+.profile small {
+  display: block;
+}
+
+.profile strong {
+  font-size: 12px;
+}
+
+.profile small {
+    font-size: 10px;
+    color: #888;
+    margin-top: 3px;
+}
+
+.profile-dots {
+    margin-left: auto;
+    color: #888;
+    letter-spacing: 2px;
+}
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #f4d8ca;
+  color: #915b49;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  border: 0;
+}
 .myhabits{
     padding: 10px;
     padding-bottom: 25px;
