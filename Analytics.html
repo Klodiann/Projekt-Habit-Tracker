@@ -40,7 +40,19 @@
 
         <button class="signin">Sign In</button>
     </aside>
-      <main>
+
+    
+      <main class="main-content">
+        <header class="topbar">
+        <button aria-label="Open menu" class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Analytics</strong></div>
+        <div class="top-actions">
+          <span class="today-date" id="todayDate"></span>
+          <button aria-label="Toggle dark mode" class="icon-button" id="themeToggle" title="Toggle theme">☾</button>
+          <button class="avatar small-avatar" title="Your profile">Y</button>
+        </div>
+      </header>
+
         <div class="analytics">
 
             <div>
@@ -48,7 +60,24 @@
                 <h2>Analytics</h2>
                 <p>Every small win is worth celebrating.</p>
             </div>
-
+        </div>
+        
+        <div class="stats-grid analytics-stats">
+          <article class="stat-card">
+            <div class="stat-top"><span>Total completions</span><span class="stat-icon lilac">✓</span></div>
+            <div class="stat-value" id="totalCompletions">0</div>
+            <div class="stat-foot">All-time tracked check-ins</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Best streak</span><span class="stat-icon peach">♨</span></div>
+            <div class="stat-value" id="bestStreak">0 <small>days</small></div>
+            <div class="stat-foot">Your personal best</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Today's rate</span><span class="stat-icon mint">↗</span></div>
+            <div class="stat-value" id="todayRate">0<small>%</small></div>
+            <div class="stat-foot">Habits completed today</div>
+          </article>
         </div>
     </main>
 </body>
