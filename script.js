@@ -1,11 +1,14 @@
 const today = new Date();
 
-document.querySelector(".current-date").textContent =
-    today.toLocaleDateString("en-GB", {
+const currentDate = document.querySelector(".current-date");
+
+if (currentDate) {
+    currentDate.textContent = today.toLocaleDateString("en-GB", {
         weekday: "long",
         month: "long",
         day: "numeric"
     });
+}
 
 const hour = today.getHours();
 let greeting;
@@ -18,7 +21,11 @@ if (hour < 12) {
     greeting = "Good Evening!";
 }
 
-document.querySelector(".toptext h2").textContent = greeting;
+const heading = document.querySelector(".toptext h2");
+
+if (heading) {
+    heading.textContent = greeting;
+}
 
 function renderAnalytics() {
 
@@ -81,4 +88,38 @@ function renderAnalytics() {
 
     renderWeeklyChart(habits);
     renderCategories(habits);
+}
+
+const cards = document.querySelectorAll(".inspiration-card");
+
+const messages = [
+    [
+        "Make your habits easy enough that you can do them even on your busiest days.",
+        "Start with five minutes a day.",
+        "Small steps lead to big changes."
+    ],
+    [
+        "You don't need to plan a perfect year. Just make one good choice today.",
+        "Focus on what you can do today.",
+        "Every day is a new opportunity."
+    ],
+    [
+        "Every check mark is proof that you're showing up for yourself.",
+        "Be proud of your progress.",
+        "Progress is better than perfection."
+    ]
+];
+
+for (let i = 0; i < cards.length; i++) {
+    let index = 0;
+
+    cards[i].addEventListener("click", function() {
+        index++;
+
+        if (index === messages[i].length) {
+            index = 0;
+        }
+
+        cards[i].querySelector("p").textContent = messages[i][index];
+    });
 }
