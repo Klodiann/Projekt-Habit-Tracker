@@ -195,3 +195,12 @@ for (let i = 0; i < cards.length; i++) {
         cards[i].querySelector("p").textContent = messages[i][index];
     });
 }
+
+const mobileMenu = document.getElementById("mobileMenu");
+const sidebar = document.getElementById("sidebar");
+
+if (mobileMenu && sidebar) {
+    mobileMenu.addEventListener("click", function() {
+        sidebar.classList.toggle("open");
+    });
+}
