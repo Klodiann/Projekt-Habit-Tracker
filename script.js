@@ -89,7 +89,79 @@ function renderAnalytics() {
     renderWeeklyChart(habits);
     renderCategories(habits);
 }
+function renderWeeklyChart(habits) {
+    let html = "";
 
+    for (let i = 6; i >= 0; i--) {
+        let date = new Date();
+        date.setDate(date.getDate() - i);
+
+        let day = date.toLocaleDateString("en-GB", {
+            weekday: "short"
+        });
+
+        let dateKey = date.toLocaleDateString("sv-SE");
+        let count = 0;
+
+        for (let habit of habits) {
+            if (habit.done.includes(dateKey)) {
+                count++;
+            }
+        }
+
+        let height = 0;
+
+        if (habits.length > 0) {
+            height = count / habits.length * 100;
+        }
+
+        html += `
+            <div class="bar-column">
+                <span>${count}</span>
+
+                <div class="bar-track">
+                    <div class="bar-fill" style="height: ${height}%"></div>
+                </div>
+
+                <span>${day}</span>
+            </div>
+        `;
+    }
+
+    document.getElementById("analyticsChart").innerHTML = html;
+}
+function renderCategories(habits) {
+    let categories = ["Personal", "Health", "Fitness",
+                      "Study", "Work", "Mindfulness"];
+
+    let html = "";
+
+    for (let category of categories) {
+        let count = 0;
+
+        for (let habit of habits) {
+            if (habit.category === category) {
+                count++;
+            }
+        }
+
+        if (count > 0) {
+            html += `
+                <div class="category-item">
+                    <span>${category}</span>
+                    <strong>${count}</strong>
+                </div>
+            `;
+        }
+    }
+
+    if (html === "") {
+        html = "<p>Add habits to see your categories.</p>";
+    }
+
+    document.getElementById("categoryBreakdown").innerHTML = html;
+}
+renderAnalytics();
 const cards = document.querySelectorAll(".inspiration-card");
 
 const messages = [
