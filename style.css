@@ -42,6 +42,9 @@ body{
 .sidebar nav a:hover{
     background-color: rgb(216, 216, 216);
     color: black;
+     color: #7969e5;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 .signin{
@@ -176,6 +179,74 @@ main {
 }
 .community h2{
     padding-left: 10px;
+}
+
+.community-hero {
+    background: linear-gradient(135deg, #eeeaff, #f9e9f4);
+    border-radius: 15px;
+    padding: 35px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.community-hero h2 {
+    font-size: 32px;
+    color: #40336e;
+    margin: 15px 0;
+}
+.community-hero p {
+    font-size: 14px;
+    color: #756891;
+}
+
+.soft-badge {
+    background-color: white;
+    color: #7969e5;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.community-art {
+    font-size: 100px;
+    color: #a697e5;
+}
+
+.community-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.inspiration-card {
+    cursor: pointer;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 13px;
+    padding: 25px;
+}
+.inspiration-card:hover,
+.inspiration-card:focus-visible {
+    border-color: #7969e5;
+    background-color: #faf8ff;
+}
+
+.big-emoji {
+    font-size: 30px;
+}
+
+.inspiration-card h3 {
+    font-size: 17px;
+    margin: 15px 0 10px;
+}
+
+.inspiration-card p {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.6;
 }
 .analytics p{
     font-size: 14px;
