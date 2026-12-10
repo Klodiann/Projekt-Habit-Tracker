@@ -328,6 +328,7 @@ main {
   place-items: center;
   font-weight: 700;
   border: 0;
+  text-decoration: none;
 }
 main,
 .main-content {
