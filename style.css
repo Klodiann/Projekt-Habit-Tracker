@@ -583,3 +583,50 @@ main,
 .settings h2{
     padding-left: 10px;
 }
+body.erret {
+    background-color: #1f2937;
+    color: #f9fafb;
+}
+
+body.erret .sidebar {
+    background-color: #111827;
+    border-color: #374151;
+}
+
+body.erret .sidebar nav a,
+body.erret .signin {
+    color: white;
+}
+
+body.erret .sidebar nav a:hover {
+    background-color: #374151;
+    color: #a697e5;
+}
+
+body.erret .stat-card,
+body.erret .analytics-panel,
+body.erret .category-panel,
+body.erret .inspiration-card,
+body.erret .habitscompleted,
+body.erret .currentstreak,
+body.erret .weeklysuccess,
+body.erret .todays,
+body.erret .thisweek {
+    background-color: #374151;
+    border-color: #4b5563;
+}
+
+body.erret .icon-button {
+    background-color: #374151;
+    color: white;
+    border: 1px solid #4b5563;
+}
+
+body.erret .bignumber,
+body.erret .stat-value,
+body.erret .panel-heading h2 {
+    color: #9d92c5;
+}
+body.erret h3 {
+    color: #a29cbb;
+}

@@ -204,3 +204,28 @@ if (mobileMenu && sidebar) {
         sidebar.classList.toggle("open");
     });
 }
+
+const tema = document.getElementById("themeToggle");
+
+if (localStorage.getItem("tema") === "erret") {
+    document.body.classList.add("erret");
+}
+
+if (tema) {
+
+    if (document.body.classList.contains("erret")) {
+        tema.textContent = "☀";
+    }
+
+    tema.addEventListener("click", function() {
+        document.body.classList.toggle("erret");
+
+        if (document.body.classList.contains("erret")) {
+            tema.textContent = "☀";
+            localStorage.setItem("tema", "erret");
+        } else {
+            tema.textContent = "☾";
+            localStorage.setItem("tema", "normal");
+        }
+    });
+}
