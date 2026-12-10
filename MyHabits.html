@@ -22,22 +22,42 @@
             <a href="Community.html">Community</a>
             <a href="Settings.html">Settings</a>
         </nav>
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <a href="Settings.html" class="avatar">Y</a>
+                <div>
+                    <strong>Your profile</strong>
+                    <small>Personal space</small>
+                </div>
+                <a href="Settings.html" class="profile-dots">•••</a>
+            </div>
+        </div>
 
-        <a href="Signin.html" class="signin">Sign In</a>
+        <a href="SignIn.html" class="signin">Sign In</a>
     </aside>
 
-     <main>
-        <div class="myhabits">
+    
+      <main class="main-content">
+        <header class="topbar">
+        <button aria-label="Open menu" class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">My Habits</strong></div>
+        <div class="top-actions">
+          <span class="today-date" id="todayDate"></span>
+          <button aria-label="Toggle dark mode" class="icon-button" id="themeToggle" title="Toggle theme">☾</button>
+         <a href="Settings.html" class="avatar small-avatar" title="Your profile">Y</a>
+        </div>
+      </header>
+
+        <div class="analytics">
 
             <div>
                 <p>YOUR ROUTINE</p>
-                <h2>My habits</h2>
+                <h2>My Habits</h2>
                 <p>Create a routine that makes you feel good.</p>
             </div>
-
-            <button class="addhabit">Add new habit</button> 
-
         </div>
+        
+        <footer class="footer">Made for your better days <span>✦</span></footer>
     </main>
 </body>
 </html>
