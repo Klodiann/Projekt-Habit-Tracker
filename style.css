@@ -380,6 +380,7 @@ main,
   color: var(--text);
   font-size: 17px;
   transition: 0.2s;
+  cursor: pointer;
 }
 .icon-button:hover {
     background: var(--primary-light);
@@ -389,6 +390,7 @@ main,
 .small-avatar {
   width: 36px;
   height: 36px;
+  cursor: pointer;
 }
 
 .mobile-menu {
