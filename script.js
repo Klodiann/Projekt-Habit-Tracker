@@ -229,3 +229,92 @@ if (tema) {
         }
     });
 }
+const displayName = document.getElementById("displayName");
+const saveName = document.getElementById("saveName");
+
+function updateProfile() {
+    let name = localStorage.getItem("displayName");
+
+    if (name) {
+        let avatars = document.querySelectorAll(".avatar");
+
+        for (let avatar of avatars) {
+            avatar.textContent = name[0].toUpperCase();
+        }
+
+        let profile = document.querySelector(".profile strong");
+
+        if (profile) {
+            profile.textContent = name;
+        }
+
+        if (displayName) {
+            displayName.value = name;
+        }
+    }
+}
+
+if (saveName && displayName) {
+    saveName.addEventListener("click", function() {
+
+        let name = displayName.value.trim();
+        let regex = /^[A-Za-zËëÇç ]{2,30}$/;
+
+        if (regex.test(name)) {
+            localStorage.setItem("displayName", name);
+            updateProfile();
+
+            document.getElementById("saveMessage").textContent =
+                "Name saved successfully!";
+                document.getElementById("saveMessage").style.color = "green";
+        } else {
+            document.getElementById("saveMessage").textContent =
+                "Please enter a valid name!";
+                document.getElementById("saveMessage").style.color = "red";
+        }
+    });
+}
+updateProfile();
+const settingsDarkMode = document.getElementById("settingsDarkMode");
+
+if (settingsDarkMode) {
+
+    settingsDarkMode.checked =
+        document.body.classList.contains("erret");
+
+    settingsDarkMode.addEventListener("change", function() {
+        document.getElementById("themeToggle").click();
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", function() {
+        settingsDarkMode.checked =
+            document.body.classList.contains("erret");
+    });
+}
+const textSize = document.getElementById("textSize");
+
+function changeTextSize(size) {
+    const texts = document.querySelectorAll("p, nav a");
+
+    for (let text of texts) {
+        text.style.fontSize = size;
+    }
+}
+
+const savedSize = localStorage.getItem("textSize");
+
+if (savedSize) {
+    changeTextSize(savedSize);
+}
+
+if (textSize) {
+    if (savedSize) {
+        textSize.value = savedSize;
+    }
+
+    textSize.addEventListener("change", function() {
+        changeTextSize(textSize.value);
+
+        localStorage.setItem("textSize", textSize.value);
+    });
+}

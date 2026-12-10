@@ -13,7 +13,7 @@
 <body>
     
     <aside class="sidebar" id="sidebar">
-        <h2>Habit Tracker</h2>
+    <h2>Habit Tracker</h2>
 
         <nav>
             <a href="index.html">Dashboard</a>
@@ -22,11 +22,40 @@
             <a href="Community.html">Community</a>
             <a href="Settings.html">Settings</a>
         </nav>
+        <div class="sidebar-bottom">
+        <div class="quote-card">
+          <span class="quote-spark">✦</span>
+          <p>“Small steps every day lead to big changes.”</p>
+          <small>YOUR DAILY REMINDER</small>
+        </div>
+        <div class="profile">
+          <div class="avatar">Y</div>
+          <div>
+            <strong>Your profile</strong>
+            <small>Personal space</small>
+          </div>
+           <a href="Settings.html" class="profile-dots">•••</span>
+        </div>
+      </div>
 
         <a href="Signin.html" class="signin">Sign In</a>
     </aside>
     
-     <main>
+     <main class="main-content">
+         <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+
+        <div class="breadcrumb">
+            Workspace <span>/</span> <strong>Settings</strong>
+        </div>
+
+        <div class="top-actions">
+            <span class="today-date" id="todayDate"></span>
+            <button class="icon-button" id="themeToggle">☾</button>
+            <button class="avatar small-avatar">Y</button>
+        </div>
+    </header>
+
         <div class="settings">
 
             <div>
@@ -34,7 +63,55 @@
                 <h2>Settings</h2>
                 <p>Personalize your Habit Tracker experience.</p>
             </div>
+ <section class="settings-card">
+        <h3>👤 Personal profile</h3>
+        <p>Manage your personal information.</p>
 
+        <div class="settings-form">
+            <label for="displayName">Display name</label>
+            <input type="text" id="displayName"
+                   placeholder="Enter your name">
+
+            <button id="saveName">Save changes</button>
+            <small id="saveMessage"></small>
+        </div>
+    </section>
+
+    <section class="settings-card">
+        <h3>☾ Appearance</h3>
+        <p>Customize the look of your workspace.</p>
+
+        <div class="settings-row">
+            <div>
+                <label for="settingsDarkMode">Dark mode</label>
+                <p>Switch to a darker theme.</p>
+            </div>
+
+            <input type="checkbox" id="settingsDarkMode">
+        </div>
+    </section>
+
+    <section class="settings-card">
+    <h3>⚙ Preferences</h3>
+    <p>Personalize your reading experience.</p>
+
+    <div class="settings-row">
+        <div>
+            <label for="textSize">Text size</label>
+            <p>Choose your preferred text size.</p>
+        </div>
+
+        <select id="textSize">
+            <option value="14px">Small</option>
+            <option value="16px" selected>Normal</option>
+            <option value="20px">Large</option>
+        </select>
+    </div>
+</section>
+
+    <footer class="footer">
+        Made for your better days <span>✦</span>
+    </footer>
         </div>
     </main>
 </body>
