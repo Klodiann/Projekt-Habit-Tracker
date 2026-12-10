@@ -22,61 +22,80 @@
             <a href="Community.html">Community</a>
             <a href="Settings.html">Settings</a>
         </nav>
-
-        <a href="Signin.html" class="signin">Sign In</a>
-    </aside>
-
-    <main>
-
-        <div class="toptext">
-
-            <div>
-                <p class="current-date"></p>
-                <h2>Good day!</h2>
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <a href="Settings.html" class="avatar">Y</a>
+                <div>
+                    <strong>Your profile</strong>
+                    <small>Personal space</small>
+                </div>
+                <a href="Settings.html" class="profile-dots">•••</a>
             </div>
-
-            <button class="addhabit">Add new habit</button> 
-
         </div>
 
-        <section class="dashboard">
+        <a href="SignIn.html" class="signin">Sign In</a>
+    </aside>
 
-            <div class="habitscompleted">
-                <h2>Habits Completed</h2>
-                <p class="completed"><span class="bignumber">0</span> /1</p>
-                <p>Completed today</p>
+    <main class="main-content">
+        <header class="topbar">
+        <button aria-label="Open menu" class="mobile-menu" id="mobileMenu">☰</button>
+          <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Dashboard</strong></div>
+          <div class="top-actions">
+            <span class="today-date" id="todayDate"></span>
+            <button aria-label="Toggle dark mode" class="icon-button" id="themeToggle" title="Toggle theme">☾</button>
+            <a href="Settings.html" class="avatar small-avatar" title="Your profile">Y</a>
+          </div>
+      </header>
+
+        <div class="analytics dashboard-top">
+            <div>
+                <p class="current-date"></p>
+                <h2 id="greeting">Good Day!</h2>
+                <p>Show up for yourself, one habit at a time.</p>
             </div>
+            <button class="addhabit">Add new habit</button>
+        </div>
 
-            <div class="currentstreak">
-                <h2>Current Streak</h2>
-                <p class="completed"><span class="bignumber">0</span> days</p>
-                <p>Keep your momentum going</p>
-            </div>
+        <div class="stats-grid analytics-stats">
+            <article class="stat-card">
+                <div class="stat-top"><span>Habits completed</span><span class="stat-icon lilac">✓</span></div>
+                <div class="stat-value">0 <small>/ 1</small></div>
+                <div class="stat-foot">Completed today</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Current streak</span><span class="stat-icon peach">♨</span></div>
+                <div class="stat-value">0 <small>days</small></div>
+                <div class="stat-foot">Keep your momentum going</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Weekly success</span><span class="stat-icon mint">↗</span></div>
+                <div class="stat-value">0<small>%</small></div>
+                <div class="stat-foot">Based on your last 7 days</div>
+            </article>
+        </div>
 
-            <div class="weeklysuccess">
-                <h2>Weekly Success</h2>
-                <p class="completed"><span class="bignumber">0</span>%</p>
-                <p>Based on your last 7 days</p>
-            </div>
+        <div class="content-grid">
+            <section class="panel analytics-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Today's habits</h2>
+                        <p class="muted">Your list for today</p>
+                    </div>
+                </div>
+                <div class="large-chart"></div>
+            </section>
+            <section class="panel category-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>This week</h2>
+                        <p class="muted">Your daily activity</p>
+                    </div>
+                </div>
+                <div class="category-breakdown"></div>
+            </section>
+        </div>
 
-        </section>
-
-        <section class="dashboard2">
-
-            <div class="todays">
-                <h2>Today's Habits</h2>
-                <p class="completed">Show up for yourself, one habit at a time.</p>
-
-            </div>
-
-            <div class="thisweek">
-                <h2>This Week</h2>
-                <p class="completed">Your daily activity</p>
-            </div>
-        </section>
-
-
-
+        <footer class="footer">Made for your better days</footer>
     </main>
 </body>
 </html>
