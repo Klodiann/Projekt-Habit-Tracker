@@ -721,3 +721,14 @@ body.erret .settings-form input {
     border-color: #4b5563;
     color: white;
 }
+
+.dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body.erret .addhabit {
+    color: white;
+}
+
