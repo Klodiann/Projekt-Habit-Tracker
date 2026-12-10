@@ -21,7 +21,7 @@ if (hour < 12) {
     greeting = "Good Evening!";
 }
 
-const heading = document.querySelector(".toptext h2");
+const heading = document.getElementById("greeting");
 
 if (heading) {
     heading.textContent = greeting;
