@@ -3,9 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <title>Regjistrohu | Habit Tracker</title>
 </head>
-<body>
-    
+<body class="auth-page">
+    <header class="auth-header">
+        <a href="index.html" class="auth-brand">Habit Tracker</a>
+        <button type="button" aria-label="Ndrysho temën" class="icon-button" id="themeToggle">☾</button>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-card">
+            <h2>Krijo llogari</h2>
+            <p class="subtitle">Plotëso të dhënat për t'u regjistruar.</p>
+
+            <form id="registerForm" class="auth-form" novalidate>
+                <label for="name">Emri</label>
+                <input type="text" id="name" name="name" autocomplete="given-name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+
+                <label for="password">Fjalëkalimi</label>
+                <input type="password" id="password" name="password" autocomplete="new-password" required>
+
+                <label for="confirm">Përsërit fjalëkalimin</label>
+                <input type="password" id="confirm" name="confirm" autocomplete="new-password" required>
+
+                <p class="error" id="error" role="alert"></p>
+
+                <button type="submit">Regjistrohu</button>
+            </form>
+            <p class="auth-switch">Ke llogari? <a href="SignIn.html">Hyr</a></p>
+        </section>
+    </main>
+
+    <footer class="footer">Made for your better days</footer>
 </body>
 </html>
