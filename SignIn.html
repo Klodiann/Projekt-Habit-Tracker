@@ -3,27 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <title>Hyr | Habit Tracker</title>
 </head>
-<body>
-    <main>
-        <h2>Hyr në llogari</h2>
-        <p class="subtitle">Shkruaj email-in dhe fjalëkalimin.</p>
+<body class="auth-page">
+    <header class="auth-header">
+        <a href="index.html" class="auth-brand">Habit Tracker</a>
+        <button type="button" aria-label="Ndrysho temën" class="icon-button" id="themeToggle">☾</button>
+    </header>
 
-        <form id="signinForm" novalidate>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
+    <main class="auth-main">
+        <section class="auth-card">
+            <h2>Hyr në llogari</h2>
+            <p class="subtitle">Shkruaj email-in dhe fjalëkalimin.</p>
 
-            <label for="password">Fjalëkalimi</label>
-            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <form id="signinForm" class="auth-form" novalidate>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
 
-            <p class="error" id="error" role="alert"></p>
+                <label for="password">Fjalëkalimi</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
 
-            <button type="submit">Hyr</button>
-        </form>
+                <p class="error" id="error" role="alert"></p>
 
-
-
+                <button type="submit">Hyr</button>
+            </form>
+            <p class="auth-switch">Nuk ke llogari? <a href="Register.html">Regjistrohu</a></p>
+        </section>
     </main>
+
+    <footer class="footer">Made for your better days</footer>
 </body>
 </html>
