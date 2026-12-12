@@ -318,3 +318,50 @@ if (textSize) {
         localStorage.setItem("textSize", textSize.value);
     });
 }
+
+const signinForm = document.getElementById("signinForm");
+
+if (signinForm) {
+    signinForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const error = document.getElementById("error");
+
+        if (!email.value || !email.checkValidity()) {
+            error.textContent = "Shkruaj një email të vlefshëm.";
+        } else if (!password.value) {
+            error.textContent = "Shkruaj fjalëkalimin.";
+        } else {
+            window.location.href = "index.html";
+        }
+    });
+}
+
+const registerForm = document.getElementById("registerForm");
+
+if (registerForm) {
+    registerForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email");
+        const password = document.getElementById("password").value;
+        const confirmation = document.getElementById("confirm").value;
+        const error = document.getElementById("error");
+
+        if (!/^[A-Za-zËëÇç ]{2,30}$/.test(name)) {
+            error.textContent = "Emri duhet të ketë 2 deri në 30 shkronja.";
+        } else if (!email.value || !email.checkValidity()) {
+            error.textContent = "Shkruaj një email të vlefshëm.";
+        } else if (password.length < 8) {
+            error.textContent = "Fjalëkalimi duhet të ketë së paku 8 karaktere.";
+        } else if (password !== confirmation) {
+            error.textContent = "Fjalëkalimet nuk përputhen.";
+        } else {
+            localStorage.setItem("displayName", name);
+            window.location.href = "index.html";
+        }
+    });
+}
