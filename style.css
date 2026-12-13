@@ -732,8 +732,6 @@ body.erret .addhabit {
     color: white;
 }
 
-
-/* Sign in page */
 body.auth-page {
     flex-direction: column;
     min-height: 100vh;
@@ -854,7 +852,6 @@ body.erret .auth-form .error {
     font-weight: 600;
 }
 
-/* My Habits page */
 .primary-button {
     padding: 12px 20px;
     background-color: #7969e5;
@@ -865,7 +862,9 @@ body.erret .auth-form .error {
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(121, 105, 229, 0.25);
 }
-.primary-button:hover { background-color: #6152b6; }
+.primary-button:hover { 
+    background-color: #6152b6; 
+}
 
 .habit-toolbar {
     display: flex;
@@ -876,7 +875,11 @@ body.erret .auth-form .error {
     margin: 25px 0 17px;
     padding: 0 10px;
 }
-.habit-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.habit-filters { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 8px; 
+}
 .filter {
     padding: 9px 14px;
     background-color: white;
