@@ -48,16 +48,50 @@
         </div>
       </header>
 
-        <div class="analytics">
-
+        <div class="analytics dashboard-top">
             <div>
                 <p>YOUR ROUTINE</p>
                 <h2>My Habits</h2>
                 <p>Create a routine that makes you feel good.</p>
             </div>
+            <button type="button" class="primary-button" data-add>+&nbsp; Add new habit</button>
         </div>
-        
-        <footer class="footer">Made for your better days <span>✦</span></footer>
+
+        <div class="habit-toolbar">
+            <div class="habit-filters">
+                <button type="button" class="filter active" data-filter="all">All habits</button>
+                <button type="button" class="filter" data-filter="progress">In progress</button>
+                <button type="button" class="filter" data-filter="done">Completed today</button>
+            </div>
+            <span class="habit-count" id="habitCount">0 habits</span>
+        </div>
+
+        <ul class="habit-list" id="habitList"></ul>
+
+        <div class="empty-state" id="emptyState">
+            <h3>No habits here yet</h3>
+            <p>Add a habit to start tracking your progress.</p>
+            <button type="button" class="primary-button" data-add>Add a habit</button>
+        </div>
+
+        <dialog class="habit-dialog" id="habitDialog">
+            <form id="habitForm">
+                <h3>New habit</h3>
+                <label for="habitName">Name</label>
+                <input id="habitName" maxlength="60" required placeholder="Read for 10 minutes">
+                <label for="habitCategory">Category</label>
+                <select id="habitCategory">
+                    <option>Personal</option><option>Health</option><option>Fitness</option>
+                    <option>Study</option><option>Work</option><option>Mindfulness</option>
+                </select>
+                <div class="dialog-actions">
+                    <button type="button" class="filter" id="cancelHabit">Cancel</button>
+                    <button type="submit" class="primary-button">Save habit</button>
+                </div>
+            </form>
+        </dialog>
+
+        <footer class="footer">Made for your better days</footer>
     </main>
 </body>
 </html>
