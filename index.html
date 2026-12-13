@@ -53,10 +53,10 @@
                 <h2 id="greeting">Good Day!</h2>
                 <p>Show up for yourself, one habit at a time.</p>
             </div>
-            <button class="addhabit">Add new habit</button>
+            <button type="button" class="primary-button" data-add>+&nbsp; Add new habit</button>
         </div>
 
-        <div class="stats-grid analytics-stats">
+        <div class="stats-grid analytics-stats dashboard-stats">
             <article class="stat-card">
                 <div class="stat-top"><span>Habits completed</span><span class="stat-icon lilac">✓</span></div>
                 <div class="stat-value">0 <small>/ 1</small></div>
@@ -94,6 +94,23 @@
                 <div class="category-breakdown"></div>
             </section>
         </div>
+
+        <dialog class="habit-dialog" id="habitDialog">
+            <form id="habitForm">
+                <h3>New habit</h3>
+                <label for="habitName">Name</label>
+                <input id="habitName" maxlength="60" required placeholder="Read for 10 minutes">
+                <label for="habitCategory">Category</label>
+                <select id="habitCategory">
+                    <option>Personal</option><option>Health</option><option>Fitness</option>
+                    <option>Study</option><option>Work</option><option>Mindfulness</option>
+                </select>
+                <div class="dialog-actions">
+                    <button type="button" class="filter" id="cancelHabit">Cancel</button>
+                    <button type="submit" class="primary-button">Save habit</button>
+                </div>
+            </form>
+        </dialog>
 
         <footer class="footer">Made for your better days</footer>
     </main>
