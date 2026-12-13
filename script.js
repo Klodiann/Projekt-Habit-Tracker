@@ -365,3 +365,153 @@ if (registerForm) {
         }
     });
 }
+
+// Habits: add, complete, delete and show them
+const HABITS_KEY = "habitflow-data-v1";
+const habitList = document.getElementById("habitList");
+const todayList = document.querySelector(".large-chart");
+let currentFilter = "all";
+
+function loadHabits() {
+    try {
+        return JSON.parse(localStorage.getItem(HABITS_KEY)).habits || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveHabits(habits) {
+    localStorage.setItem(HABITS_KEY, JSON.stringify({ habits: habits }));
+}
+
+function dayKey(daysAgo) {
+    const date = new Date();
+    date.setDate(date.getDate() - daysAgo);
+    return date.toLocaleDateString("sv-SE");
+}
+
+function habitRow(habit, canDelete) {
+    const done = habit.done.includes(dayKey(0));
+    const row = document.createElement("li");
+    row.className = done ? "habit-row done" : "habit-row";
+
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = done;
+    box.setAttribute("aria-label", "Completed today: " + habit.name);
+    box.addEventListener("change", function() {
+        const habits = loadHabits();
+        const item = habits.find(h => h.id === habit.id);
+        item.done = item.done.filter(d => d !== dayKey(0));
+        if (box.checked) item.done.push(dayKey(0));
+        saveHabits(habits);
+        showHabits();
+    });
+
+    const name = document.createElement("strong");
+    name.textContent = habit.name;
+    const category = document.createElement("small");
+    category.textContent = habit.category;
+    row.append(box, name, category);
+
+    if (canDelete) {
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", function() {
+            saveHabits(loadHabits().filter(h => h.id !== habit.id));
+            showHabits();
+        });
+        row.append(remove);
+    }
+    return row;
+}
+
+function showHabits() {
+    const habits = loadHabits();
+    const today = dayKey(0);
+
+    if (habitList) {
+        const visible = habits.filter(h =>
+            currentFilter === "all" ||
+            h.done.includes(today) === (currentFilter === "done"));
+        habitList.replaceChildren(...visible.map(h => habitRow(h, true)));
+        document.getElementById("emptyState").hidden = visible.length > 0;
+        document.getElementById("habitCount").textContent =
+            visible.length + (visible.length === 1 ? " habit" : " habits");
+    }
+
+    if (todayList) {
+        const list = document.createElement("ul");
+        list.className = "habit-list";
+        list.append(...habits.map(h => habitRow(h, false)));
+        todayList.replaceChildren(list);
+        if (habits.length === 0) list.textContent = "No habits yet. Add one to get started.";
+
+        const completed = habits.filter(h => h.done.includes(today)).length;
+        const activeOn = i => habits.some(h => h.done.includes(dayKey(i)));
+        let streak = 0;
+        for (let i = activeOn(0) ? 0 : 1; activeOn(i); i++) streak++;
+
+        let week = 0;
+        const chart = document.createElement("div");
+        chart.className = "week-chart";
+        for (let i = 6; i >= 0; i--) {
+            const count = habits.filter(h => h.done.includes(dayKey(i))).length;
+            week += count;
+            const date = new Date();
+            date.setDate(date.getDate() - i);
+            const column = document.createElement("div");
+            column.className = i === 0 ? "week-day today" : "week-day";
+            const height = habits.length ? count / habits.length * 100 : 0;
+            column.innerHTML = `<b>${count}</b><div class="week-track"><div class="week-fill" style="height: ${height}%"></div></div><span>${date.toLocaleDateString("en-GB", { weekday: "short" })}</span>`;
+            chart.append(column);
+        }
+        const summary = document.createElement("p");
+        summary.className = "week-summary";
+        summary.textContent = week + (week === 1 ? " check-in" : " check-ins") + " in the last 7 days";
+        document.querySelector(".category-breakdown").replaceChildren(chart, summary);
+
+        const values = document.querySelectorAll(".stat-value");
+        values[0].innerHTML = completed + " <small>/ " + habits.length + "</small>";
+        values[1].innerHTML = streak + " <small>days</small>";
+        values[2].innerHTML = (habits.length ? Math.round(week / (habits.length * 7) * 100) : 0) + "<small>%</small>";
+    }
+}
+
+const habitDialog = document.getElementById("habitDialog");
+
+if (habitDialog) {
+    const form = document.getElementById("habitForm");
+    const nameInput = document.getElementById("habitName");
+
+    for (let button of document.querySelectorAll("[data-add]")) {
+        button.addEventListener("click", () => habitDialog.showModal());
+    }
+    document.getElementById("cancelHabit").addEventListener("click", () => habitDialog.close());
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+        const name = nameInput.value.trim();
+        if (!name) return;
+        const habits = loadHabits();
+        habits.push({ id: Date.now(), name: name, category: document.getElementById("habitCategory").value, done: [] });
+        saveHabits(habits);
+        form.reset();
+        habitDialog.close();
+        showHabits();
+    });
+
+    for (let button of document.querySelectorAll("[data-filter]")) {
+        button.addEventListener("click", function() {
+            currentFilter = button.dataset.filter;
+            document.querySelector("[data-filter].active").classList.remove("active");
+            button.classList.add("active");
+            showHabits();
+        });
+    }
+
+    if (location.hash === "#add") habitDialog.showModal();
+}
+
+showHabits();
