@@ -427,7 +427,7 @@ main,
     min-height: 150px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
-.analytics-stats .stat-card:hover {
+.analytics-stats:not(.dashboard-stats) .stat-card:hover {
   transform: translateY(-3px);
   border-color: var(--primary);
 }
@@ -852,4 +852,194 @@ body.erret .auth-form .error {
 .auth-switch a {
     color: #7969e5;
     font-weight: 600;
+}
+
+/* My Habits page */
+.primary-button {
+    padding: 12px 20px;
+    background-color: #7969e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font: 600 14px 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(121, 105, 229, 0.25);
+}
+.primary-button:hover { background-color: #6152b6; }
+
+.habit-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0 17px;
+    padding: 0 10px;
+}
+.habit-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter {
+    padding: 9px 14px;
+    background-color: white;
+    color: #888;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font: 600 12px 'DM Sans', sans-serif;
+}
+.filter.active { 
+    background-color: #f0edff;
+    color: #7969e5;
+    border-color: #f0edff;
+}
+.habit-count {
+    font-size: 12px;
+    color: #888;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 55px 21px;
+}
+.empty-state h3 {
+    font: 700 16px 'Manrope', sans-serif;
+    margin-bottom: 8px;
+}
+.empty-state p {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 18px;
+}
+
+body.erret .filter {
+    background-color: #374151;
+    border-color: #4b5563;
+    color: #d1d5db;
+}
+body.erret .filter.active {
+    background-color: #7969e5;
+    color: white;
+}
+
+.filter {
+    cursor: pointer;
+}
+[hidden] {
+    display: none !important;
+}
+.habit-list {
+    list-style: none;
+    width: 100%;
+    font-size: 14px;
+}
+.habit-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 10px;
+    border-bottom: 1px solid #ddd
+}
+.habit-row input {
+    width: 20px;
+    height: 20px;
+    accent-color: #7969e5;
+    cursor: pointer;
+}
+.habit-row strong {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.habit-row small {
+    color: #888;
+}
+.habit-row.done strong {
+    text-decoration: line-through;
+    color: #888;
+}
+.habit-row button { 
+    background: none; 
+    border: none;
+    color: #c0392b;
+    cursor: pointer;
+}
+
+.habit-dialog { 
+    margin: auto; 
+    width: min(380px, 92vw); 
+    padding: 24px; 
+    border: 1px solid #ddd; 
+    border-radius: 13px; 
+}
+.habit-dialog::backdrop { 
+    background: rgba(0, 0, 0, 0.4); 
+}
+.habit-dialog form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+}
+.habit-dialog input, .habit-dialog select { 
+    padding: 11px; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    font: inherit; 
+}
+.dialog-actions { 
+    display: flex; 
+    justify-content: flex-end; 
+    gap: 8px; 
+    margin-top: 8px; 
+}
+body.erret .habit-dialog { 
+    background: #374151; 
+    color: white; 
+    border-color: #4b5563; 
+}
+
+.week-chart { 
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr); 
+    gap: 8px; 
+}
+.week-day { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 8px; 
+    font-size: 12px; 
+    color: #888; 
+}
+.week-track { 
+    width: 100%; 
+    max-width: 26px; 
+    height: 140px; 
+    display: flex; 
+    align-items: flex-end; 
+    overflow: hidden; 
+    background: #f0edff; 
+    border-radius: 20px; 
+}
+.week-fill { 
+    width: 100%; 
+    background: #7969e5;
+    border-radius: 20px; 
+}
+.week-day span { 
+    padding: 2px 0; 
+}
+.week-day.today span { 
+    color: white; 
+    background: #7969e5; 
+    border-radius: 10px; 
+    padding: 2px 7px; 
+}
+.week-summary { 
+    margin-top: 18px; 
+    padding-top: 14px; 
+    border-top: 1px solid #ddd; 
+    font-size: 13px; 
+    color: #888; 
+    text-align: center; 
+}
+body.erret .week-track { 
+    background: #1f2937; 
 }
